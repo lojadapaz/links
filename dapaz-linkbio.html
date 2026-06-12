@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAPAZ — Links</title>
+  <meta name="description" content="DAPAZ – Links rápidos para Instagram, localização e contato." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TODOS OS ESTILOS ENCAPSULADOS DENTRO DE .dpz-root ── */
+    /* Evita conflitos com o tema do WordPress */
+
+    .dpz-root {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      background: #ffffff;
+      color: #000000;
+      overflow-x: hidden;
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 20px;
+
+      /* reset interno */
+      line-height: normal;
+      font-size: 16px;
+      font-weight: normal;
+    }
+
+    .dpz-root *, .dpz-root *::before, .dpz-root *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* grain overlay */
+    .dpz-root::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    /* radial glow */
+    .dpz-root::after {
+      content: '';
+      position: absolute;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 480px;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.05) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* card de conteúdo */
+    .dpz-page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── PROFILE ── */
+    .dpz-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 52px;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: dpzFadeUp 0.9s ease 0.1s forwards;
+    }
+
+    .dpz-logo-wrap {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      background: #000000;
+      position: relative;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .dpz-logo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .dpz-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dpz-profile-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      line-height: 1.1;
+      text-align: center;
+      margin-bottom: 4px;
+      color: #000000;
+      text-transform: uppercase;
+    }
+
+    .dpz-profile-sub {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.45);
+      margin-top: 10px;
+      text-align: center;
+      line-height: 1.7;
+      max-width: 320px;
+    }
+
+    .dpz-divider {
+      width: 38px;
+      height: 1px;
+      background: rgba(0,0,0,0.18);
+      margin-top: 18px;
+    }
+
+    /* ── LINKS ── */
+    .dpz-links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      list-style: none;
+    }
+
+    .dpz-link-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 24px;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 4px;
+      background: rgba(0,0,0,0.015);
+      text-decoration: none !important;
+      color: #000000 !important;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.4s cubic-bezier(0.25,0.46,0.45,0.94),
+                  background 0.4s cubic-bezier(0.25,0.46,0.45,0.94),
+                  transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .dpz-link-item.dpz-featured {
+      border: 1px solid rgba(0,0,0,0.65);
+      background: rgba(0,0,0,0.03);
+    }
+
+    .dpz-link-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.03);
+      opacity: 0;
+      transition: opacity 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .dpz-link-item:hover {
+      border-color: rgba(0,0,0,0.45) !important;
+      background: rgba(0,0,0,0.04) !important;
+      transform: translateY(-2px);
+      color: #000000 !important;
+    }
+
+    .dpz-link-item:hover::before { opacity: 1; }
+    .dpz-link-item:active { transform: scale(0.985); }
+
+    /* staggered reveal */
+    .dpz-link-item:nth-child(1) { animation: dpzFadeUp 0.7s ease 0.25s forwards; }
+    .dpz-link-item:nth-child(2) { animation: dpzFadeUp 0.7s ease 0.35s forwards; }
+    .dpz-link-item:nth-child(3) { animation: dpzFadeUp 0.7s ease 0.45s forwards; }
+
+    .dpz-link-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: rgba(0,0,0,0.7);
+      transition: border-color 0.4s cubic-bezier(0.25,0.46,0.45,0.94),
+                  color 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .dpz-link-item:hover .dpz-link-icon {
+      border-color: rgba(0,0,0,0.5);
+      color: #000000;
+    }
+
+    .dpz-link-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+
+    .dpz-link-text { flex: 1; }
+
+    .dpz-link-label {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #000000;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .dpz-link-desc {
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(0,0,0,0.45);
+      letter-spacing: 0.02em;
+    }
+
+    .dpz-link-arrow {
+      font-size: 14px;
+      color: rgba(0,0,0,0.25);
+      flex-shrink: 0;
+      transition: color 0.4s cubic-bezier(0.25,0.46,0.45,0.94),
+                  transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .dpz-link-item:hover .dpz-link-arrow {
+      color: rgba(0,0,0,0.65);
+      transform: translateX(3px);
+    }
+
+    /* ── FOOTER ── */
+    .dpz-footer {
+      margin-top: 52px;
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: rgba(0,0,0,0.28);
+      text-align: center;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: dpzFadeUp 0.7s ease 0.85s forwards;
+    }
+
+    @keyframes dpzFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══ TABLET ══ */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .dpz-root { padding: 72px 40px; }
+      .dpz-page { max-width: 580px; }
+      .dpz-profile { margin-bottom: 56px; }
+      .dpz-logo-wrap { width: 124px; height: 124px; }
+      .dpz-profile-name { font-size: 2.25rem; }
+      .dpz-link-item { padding: 21px 26px; gap: 20px; }
+      .dpz-link-icon { width: 42px; height: 42px; }
+      .dpz-link-label { font-size: 13.5px; }
+      .dpz-link-desc { font-size: 11.5px; }
+      .dpz-footer { margin-top: 56px; }
+    }
+
+    /* ══ DESKTOP ══ */
+    @media (min-width: 1024px) {
+      .dpz-root { padding: 80px 40px; }
+      .dpz-page { max-width: 620px; }
+      .dpz-profile { margin-bottom: 60px; }
+      .dpz-logo-wrap { width: 132px; height: 132px; }
+      .dpz-profile-name { font-size: 2.5rem; }
+      .dpz-profile-sub { font-size: 11px; letter-spacing: 0.22em; }
+      .dpz-divider { width: 48px; margin-top: 22px; }
+      .dpz-links { gap: 16px; }
+      .dpz-link-item { padding: 23px 28px; gap: 22px; border-radius: 5px; }
+      .dpz-link-icon { width: 44px; height: 44px; }
+      .dpz-link-icon svg { width: 20px; height: 20px; }
+      .dpz-link-label { font-size: 14px; margin-bottom: 6px; }
+      .dpz-link-desc { font-size: 12px; }
+      .dpz-link-arrow { font-size: 16px; }
+      .dpz-footer { margin-top: 60px; font-size: 11px; }
+    }
+
+    /* ══ MOBILE ══ */
+    @media (max-width: 767px) {
+      .dpz-root {
+        padding: 48px 16px 56px;
+        align-items: flex-start;
+      }
+      .dpz-page { max-width: 100%; }
+      .dpz-profile { margin-bottom: 40px; }
+      .dpz-logo-wrap { width: 96px; height: 96px; }
+      .dpz-profile-name { font-size: 1.65rem; }
+      .dpz-profile-sub { font-size: 9.5px; letter-spacing: 0.16em; }
+      .dpz-divider { width: 34px; margin-top: 15px; }
+      .dpz-links { gap: 12px; }
+      .dpz-link-item { padding: 17px 18px; gap: 14px; min-height: 64px; }
+      .dpz-link-icon { width: 36px; height: 36px; }
+      .dpz-link-icon svg { width: 17px; height: 17px; }
+      .dpz-link-label { font-size: 12.5px; margin-bottom: 4px; }
+      .dpz-link-desc { font-size: 10.5px; }
+      .dpz-link-arrow { font-size: 13px; }
+      .dpz-link-item:hover { transform: none; border-color: rgba(0,0,0,0.12) !important; background: rgba(0,0,0,0.015) !important; }
+      .dpz-link-item:hover::before { opacity: 0; }
+      .dpz-link-item:hover .dpz-link-icon { border-color: rgba(0,0,0,0.16); color: rgba(0,0,0,0.7); }
+      .dpz-link-item:hover .dpz-link-arrow { transform: none; color: rgba(0,0,0,0.25); }
+      .dpz-link-item:active { background: rgba(0,0,0,0.05) !important; border-color: rgba(0,0,0,0.3) !important; transform: scale(0.984); }
+      .dpz-footer { margin-top: 44px; font-size: 9.5px; letter-spacing: 0.12em; }
+    }
+
+    /* ══ SMALL MOBILE ══ */
+    @media (max-width: 379px) {
+      .dpz-root { padding: 36px 12px 44px; }
+      .dpz-logo-wrap { width: 84px; height: 84px; }
+      .dpz-profile-name { font-size: 1.45rem; }
+      .dpz-link-item { padding: 15px 14px; gap: 12px; }
+      .dpz-link-icon { width: 32px; height: 32px; }
+      .dpz-link-icon svg { width: 15px; height: 15px; }
+      .dpz-link-label { font-size: 12px; }
+      .dpz-link-desc { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cole apenas a partir daqui no WordPress -->
+  <div class="dpz-root">
+    <div class="dpz-page">
+
+      <div class="dpz-profile">
+        <div class="dpz-logo-wrap">
+          <img
+            src="http://luisfelipebarbearia.com.br/wp-content/uploads/2026/06/logo-branco.jpg"
+            alt="DAPAZ"
+          />
+        </div>
+        <div class="dpz-profile-name">DAPAZ</div>
+        <div class="dpz-profile-sub">📲 Loja física e on-line!<br>🛍 Confecções, cosméticos e acessórios</div>
+        <div class="dpz-divider"></div>
+      </div>
+
+      <div class="dpz-links">
+
+        <a class="dpz-link-item dpz-featured" href="https://wa.me/5583982314762" target="_blank" rel="noopener">
+          <div class="dpz-link-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div class="dpz-link-text">
+            <div class="dpz-link-label">Entre em Contato</div>
+            <div class="dpz-link-desc">WhatsApp direto</div>
+          </div>
+          <div class="dpz-link-arrow">→</div>
+        </a>
+
+        <a class="dpz-link-item" href="https://www.instagram.com/dapaz.loja/" target="_blank" rel="noopener">
+          <div class="dpz-link-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div class="dpz-link-text">
+            <div class="dpz-link-label">Siga no Instagram</div>
+            <div class="dpz-link-desc">@dapaz.loja</div>
+          </div>
+          <div class="dpz-link-arrow">→</div>
+        </a>
+
+        <a class="dpz-link-item" href="https://www.google.com/maps/search/?api=1&query=Avenida+Paris%2C+Lagoa+Seca+-+PB%2C+58117-000" target="_blank" rel="noopener">
+          <div class="dpz-link-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          </div>
+          <div class="dpz-link-text">
+            <div class="dpz-link-label">Nossa Localização</div>
+            <div class="dpz-link-desc">Av. Paris, Lagoa Seca - PB</div>
+          </div>
+          <div class="dpz-link-arrow">→</div>
+        </a>
+
+      </div>
+
+      <div class="dpz-footer">©2026 DAPAZ — Todos os direitos reservados</div>
+
+    </div>
+  </div>
+  <!-- Fim do bloco para colar no WordPress -->
+
+</body>
+</html>
